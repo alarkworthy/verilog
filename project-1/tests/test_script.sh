@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Change directory to tests dir.
 SCRIPT_DIR=$( dirname -- "${BASH_SOURCE[0]}" )
