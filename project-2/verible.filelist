@@ -1,0 +1,17 @@
+./add16.v
+./alu.v
+./and.v
+./dmux.v
+./full_adder.v
+./half_adder.v
+./inc16.v
+./mux.v
+./nand.v
+./not.v
+./or.v
+./tests/add16_test.v
+./tests/alu_test.v
+./tests/full_adder_test.v
+./tests/half_adder_test.v
+./tests/inc16_test.v
+./xor.v
