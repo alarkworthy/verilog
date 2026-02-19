@@ -7,7 +7,7 @@ module student_half_adder(input a, b, output sum, carry);
 
     student_not notg(
         .in(ng1wire),
-        .out(sum)
+        .out(carry)
     );
 
     nand_gate ng2(
@@ -23,7 +23,6 @@ module student_half_adder(input a, b, output sum, carry);
     nand_gate ng4(
         .a(ng2wire),
         .b(ng3wire),
-        .out(carry)
+        .out(sum)
     );
-
 endmodule

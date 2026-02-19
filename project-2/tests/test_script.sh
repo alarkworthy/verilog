@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # Change directory to tests dir.
 SCRIPT_DIR=$( dirname -- "${BASH_SOURCE[0]}" )
@@ -9,7 +9,7 @@ PASSED=()
 FAILED=()
 
 LIB_FILES=$(ls ../*.v | awk '{print "-l " $0}' | xargs)
-
+# echo $LIB_FILES
 # remove past outputs
 rm /tmp/*_test.vvp /tmp/*_test.out -f
 
@@ -23,7 +23,7 @@ do
     }
 
     iverilog -i -o /tmp/${TEST}_test.vvp ${TEST}_test.v ${LIB_FILES} || continue
-    vvp /tmp/${TEST}_test.vvp 2> /dev/null 1> /tmp/${TEST}_test.out 2> /dev/null
+    vvp /tmp/${TEST}_test.vvp 1> /tmp/${TEST}_test.out 2> /dev/null
     diff /tmp/${TEST}_test.out expected-outputs/${TEST}.cmp -qsw --strip-trailing-cr &> /dev/null && PASSED+=(${TEST}) || FAILED+=(${TEST})
 done
 
